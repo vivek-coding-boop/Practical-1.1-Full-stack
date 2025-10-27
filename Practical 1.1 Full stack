@@ -1,0 +1,52 @@
+import React from "react";
+import ReactDOM from "react-dom/client";
+
+function ProductCard({ name, price, status }) {
+  return (
+    <div style={{
+      border: "1px solid #ddd",
+      borderRadius: "10px",
+      padding: "15px",
+      width: "180px",
+      textAlign: "center",
+      boxShadow: "0 2px 5px rgba(0,0,0,0.1)",
+      backgroundColor: "#fff"
+    }}>
+      <h3 style={{ fontWeight: "bold" }}>{name}</h3>
+      <p>Price: ${price}</p>
+      <p>Status: {status}</p>
+    </div>
+  );
+}
+
+function App() {
+  const products = [
+    { name: "Wireless Mouse", price: 25.99, status: "In Stock" },
+    { name: "Keyboard", price: 45.5, status: "Out of Stock" },
+    { name: "Monitor", price: 199.99, status: "In Stock" }
+  ];
+
+  return (
+    <div style={{
+      border: "1px solid #000",
+      padding: "20px",
+      textAlign: "center",
+      maxWidth: "700px",
+      margin: "30px auto"
+    }}>
+      <h2 style={{ fontWeight: "bold" }}>Products List</h2>
+      <div style={{
+        display: "flex",
+        justifyContent: "space-around",
+        marginTop: "20px"
+      }}>
+        {products.map((p, i) => (
+          <ProductCard key={i} name={p.name} price={p.price} status={p.status} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(<App />);
